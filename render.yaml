@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: gts-media-downloader
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: CREATOR_ID
+        value: "7926785649"
+      - key: DOWNLOAD_DIR
+        value: ./data/downloads
