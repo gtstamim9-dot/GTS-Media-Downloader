@@ -1,0 +1,18 @@
+services:
+  - type: worker
+    name: gts-media-downloader
+    runtime: python
+    plan: starter
+    buildCommand: apt-get update && apt-get install -y ffmpeg && pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: CREATOR_ID
+        value: "7926785649"
+      - key: DB_PATH
+        value: /var/data/gts_media_downloader.sqlite3
+    disk:
+      name: gts-media-data
+      mountPath: /var/data
+      sizeGB: 1
