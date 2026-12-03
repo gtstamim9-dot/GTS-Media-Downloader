@@ -1,3 +1,0 @@
-python-telegram-bot[webhooks]==21.10
-yt-dlp[default]
-psycopg2-binary==2.9.10
